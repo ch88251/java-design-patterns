@@ -1,0 +1,48 @@
+@startuml
+
+
+interface NetworkDevice {
+  + getHostname()
+  + accept(visitor : DeviceVisitor)
+}
+
+interface DeviceVisitor {
+  + visit(server : Server)
+}
+
+class Server {
+  - hostname : String
+  - cpuCores : int
+  - memoryGb : int
+  - operatingSystem : String
+}
+
+class Router {
+  - hostname : String
+  - ipAddress : String
+  - bandwidthMbps : int
+}
+
+class Firewall {
+  - hostname : String
+  - activeRules : int
+  - firmwareVersion : String
+}
+
+class InventoryVisitor {
+  + visit(server : Server)
+  + visit(router : Router)
+  + visit(firewall : Firewall)
+}
+
+
+Server -up-|> NetworkDevice
+Router -up-|> NetworkDevice
+Firewall -up-|> NetworkDevice
+
+InventoryVisitor -up-|> DeviceVisitor
+
+Main *--> NetworkDevice : has
+Main ..> DeviceVisitor
+
+@enduml
